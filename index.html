@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>KasirKu — Point of Sale</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;800&display=swap"
+        rel="stylesheet" />
+</head>
+
+<body>
+
+    <div class="app-wrapper">
+
+        <!-- ===== HEADER ===== -->
+        <header class="app-header">
+            <div class="logo-block">
+                <span class="logo-icon">🧾</span>
+                <div>
+                    <h1 class="logo-title">KasirKu</h1>
+                    <p class="logo-sub">Point of Sale System</p>
+                </div>
+            </div>
+            <div class="header-date" id="headerDate"></div>
+        </header>
+
+        <main class="app-main">
+
+            <!-- ===== PANEL KIRI: INPUT BARANG ===== -->
+            <section class="panel panel-input">
+                <h2 class="panel-title"><span class="panel-num">01</span> Tambah Barang</h2>
+
+                <div class="input-group">
+                    <label for="itemName">Nama Barang</label>
+                    <input type="text" id="itemName" placeholder="contoh: Indomie Goreng" autocomplete="off" />
+                </div>
+
+                <div class="input-group">
+                    <label for="itemPrice">Harga Satuan (Rp)</label>
+                    <input type="number" id="itemPrice" placeholder="contoh: 3500" min="0" />
+                </div>
+
+                <div class="input-group">
+                    <label for="itemQty">Jumlah / Qty</label>
+                    <div class="qty-row">
+                        <button class="qty-btn" id="qtyMinus">−</button>
+                        <input type="number" id="itemQty" value="1" min="1" />
+                        <button class="qty-btn" id="qtyPlus">+</button>
+                    </div>
+                </div>
+
+                <button class="btn-add" id="btnAdd">
+                    <span>＋</span> Tambah ke Keranjang
+                </button>
+
+                <!-- DAFTAR ITEM -->
+                <div class="cart-section">
+                    <h2 class="panel-title"><span class="panel-num">02</span> Keranjang Belanja</h2>
+                    <div class="cart-list" id="cartList">
+                        <div class="cart-empty" id="cartEmpty">
+                            <span>🛒</span>
+                            <p>Keranjang masih kosong</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===== PANEL KANAN: STRUK ===== -->
+            <section class="panel panel-receipt">
+                <h2 class="panel-title"><span class="panel-num">03</span> Struk Pembayaran</h2>
+
+                <div class="receipt-box" id="receiptBox">
+                    <div class="receipt-header">
+                        <p class="receipt-store">🧾 KasirKu Store</p>
+                        <p class="receipt-sub" id="receiptDate"></p>
+                        <div class="receipt-divider"></div>
+                    </div>
+
+                    <div class="receipt-items" id="receiptItems">
+                        <p class="receipt-placeholder">— Belum ada barang —</p>
+                    </div>
+
+                    <div class="receipt-divider"></div>
+
+                    <div class="receipt-row">
+                        <span>Subtotal</span>
+                        <span id="receiptSubtotal">Rp 0</span>
+                    </div>
+                    <div class="receipt-row">
+                        <span>PPN (11%)</span>
+                        <span id="receiptTax">Rp 0</span>
+                    </div>
+                    <div class="receipt-divider dashed"></div>
+                    <div class="receipt-row total-row">
+                        <span>TOTAL</span>
+                        <span id="receiptTotal">Rp 0</span>
+                    </div>
+
+                    <div class="receipt-divider"></div>
+
+                    <!-- INPUT BAYAR -->
+                    <div class="pay-section">
+                        <label for="payAmount">Uang Bayar (Rp)</label>
+                        <input type="number" id="payAmount" placeholder="Masukkan nominal uang..." min="0" />
+                        <button class="btn-pay" id="btnPay">Proses Pembayaran</button>
+                    </div>
+
+                    <!-- HASIL KEMBALIAN -->
+                    <div class="change-result" id="changeResult" style="display:none;">
+                        <div class="receipt-divider"></div>
+                        <div class="receipt-row">
+                            <span>Uang Bayar</span>
+                            <span id="displayPay">Rp 0</span>
+                        </div>
+                        <div class="receipt-row change-row">
+                            <span>💵 Kembalian</span>
+                            <span id="displayChange">Rp 0</span>
+                        </div>
+                        <div class="thank-you" id="thankYou"></div>
+                    </div>
+                </div>
+
+                <button class="btn-reset" id="btnReset">🔄 Transaksi Baru</button>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- TOAST NOTIFIKASI -->
+    <div class="toast" id="toast"></div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
